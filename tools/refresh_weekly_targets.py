@@ -20,8 +20,12 @@ import openpyxl
 ROOT = Path(__file__).resolve().parents[1]
 TARGET_FILE = ROOT / "weekly-targets.js"
 LOBS = ["iPhone", "Mac", "iPad", "Watch", "AirPods"]
-WEEK = "W9"
-W9_COLS = [123, 126, 129, 132, 135]
+WEEK = "W9"  # overridden by --weeks
+
+def week_cols(week: str) -> list[int]:
+    """1-based target columns: each week block is 15 columns (5 LOBs x Target/Ach/%) starting at column C."""
+    w = int(week[1:])
+    return [3 + (w - 1) * 15 + i * 3 for i in range(5)]
 
 # Source sheet -> (dashboard store, source block heading).
 BLOCKS = {
@@ -157,7 +161,7 @@ def source_blocks(workbook) -> tuple[dict, dict]:
                 label = str(ws.cell(row, 2).value or "").strip()
                 if row > start and row_label and not label:
                     break
-                values = {lob: number(ws.cell(row, col).value) for lob, col in zip(LOBS, W9_COLS)}
+                values = {lob: number(ws.cell(row, col).value) for lob, col in zip(LOBS, week_cols(WEEK))}
                 # Preserve blank-name rows in store totals, but never assign them to a login.
                 for lob in LOBS:
                     sum_by_lob[lob] += values[lob]
@@ -201,12 +205,12 @@ def refresh(workbook_path: Path) -> dict:
                     })
     missing_stores = sorted({s["store"] for a in data["arms"] for s in a["stores"]} - set(store_totals))
     if missing_stores:
-        raise ValueError(f"No W9 source block for: {missing_stores}")
-    data["version"] = "2026-11-24"
+        raise ValueError(f"No {WEEK} source block for: {missing_stores}")
+    data["version"] = TODAY
     data.setdefault("weeklyStoreTargets", {})[WEEK] = store_totals
     data["targetRefresh"] = {
         "week": WEEK,
-        "sourceCheckedOn": "2026-11-24",
+        "sourceCheckedOn": TODAY,
         "storeCount": len(store_totals),
         "matchedStaff": matched,
         "changedStaffRows": changed_staff,
@@ -221,6 +225,13 @@ def refresh(workbook_path: Path) -> dict:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        raise SystemExit("usage: refresh_weekly_targets.py /path/to/latest-targets.xlsx")
-    print(json.dumps(refresh(Path(sys.argv[1])), indent=2, ensure_ascii=False))
+    import datetime
+    args = sys.argv[1:]
+    if not args:
+        raise SystemExit("usage: refresh_weekly_targets.py /path/to/latest-targets.xlsx [--weeks W1,W2,...]")
+    weeks = args[args.index("--weeks") + 1].split(",") if "--weeks" in args else ["W9"]
+    TODAY = datetime.date.today().isoformat()
+    results = {}
+    for WEEK in weeks:
+        results[WEEK] = refresh(Path(args[0]))
+    print(json.dumps(results, indent=2, ensure_ascii=False))
