@@ -97,7 +97,9 @@ def main(argv):
     cu = core.groupby(["Branch ID", "Executive Code", "week", "lob"]).q.sum()
     mapped = set()
     rows = []
+    arm_map = {x["store"]: x["arm"] for x in json.load(open("store-arm-map.json"))["stores"]}
     for r in cur["rows"]:
+        if r["store"] in arm_map: r = {**r, "arm": arm_map[r["store"]]}
         codes = [str(e["code"]).strip() for e in r["executives"]]; mapped |= {(r["store"], c) for c in codes}
         ach = {w: {l: iv(sum(cu.get((r["store"], c, w, l), 0) for c in codes)) for l in LOBS} for w in weeks}
         rows.append({**r, "achievements": ach})

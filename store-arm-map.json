@@ -1,0 +1,355 @@
+{
+ "source": "ARM_List.xlsx (shared 1 Dec 2026)",
+ "stores": [
+  {
+   "store": "Aptronix Begumpet",
+   "city": "Hyderabad",
+   "arm": "Abdul Khadeer"
+  },
+  {
+   "store": "Aptronix GVK One",
+   "city": "Hyderabad",
+   "arm": "Abdul Khadeer"
+  },
+  {
+   "store": "Aptronix Gachibowli",
+   "city": "Hyderabad",
+   "arm": "Abdul Khadeer"
+  },
+  {
+   "store": "Aptronix Himayath Nagar",
+   "city": "Hyderabad",
+   "arm": "Abdul Khadeer"
+  },
+  {
+   "store": "Aptronix Khammam",
+   "city": "Khammam",
+   "arm": "Abdul Khadeer"
+  },
+  {
+   "store": "Aptronix Panjagutta",
+   "city": "Hyderabad",
+   "arm": "Abdul Khadeer"
+  },
+  {
+   "store": "Aptronix Shaikpet",
+   "city": "Hyderabad",
+   "arm": "Abdul Khadeer"
+  },
+  {
+   "store": "Aptronix Borivali",
+   "city": "Mumbai",
+   "arm": "Deepak Thakur"
+  },
+  {
+   "store": "Aptronix Palladium",
+   "city": "Mumbai",
+   "arm": "Deepak Thakur"
+  },
+  {
+   "store": "Aptronix Ambattur",
+   "city": "Chennai",
+   "arm": "Karthik Lingesh"
+  },
+  {
+   "store": "Aptronix ECR Chennai",
+   "city": "Chennai",
+   "arm": "Karthik Lingesh"
+  },
+  {
+   "store": "Aptronix KNK Chennai",
+   "city": "Chennai",
+   "arm": "Karthik Lingesh"
+  },
+  {
+   "store": "Aptronix Lakshmi Mills",
+   "city": "Coimbatore",
+   "arm": "Karthik Lingesh"
+  },
+  {
+   "store": "Aptronix Marina Mall",
+   "city": "Chennai",
+   "arm": "Karthik Lingesh"
+  },
+  {
+   "store": "Aptronix PMC Chennai",
+   "city": "Chennai",
+   "arm": "Karthik Lingesh"
+  },
+  {
+   "store": "Aptronix VR CHENNAI",
+   "city": "Chennai",
+   "arm": "Karthik Lingesh"
+  },
+  {
+   "store": "Aptronix Ambience VK",
+   "city": "New Delhi",
+   "arm": "Lalit Gupta"
+  },
+  {
+   "store": "Aptronix Kamla Nagar",
+   "city": "New Delhi",
+   "arm": "Lalit Gupta"
+  },
+  {
+   "store": "Aptronix Logix",
+   "city": "Noida",
+   "arm": "Lalit Gupta"
+  },
+  {
+   "store": "Aptronix Promenade",
+   "city": "New Delhi",
+   "arm": "Lalit Gupta"
+  },
+  {
+   "store": "Aptronix Abids",
+   "city": "Hyderabad",
+   "arm": "Mohammed Gouse"
+  },
+  {
+   "store": "Aptronix Banjara Hills",
+   "city": "Hyderabad",
+   "arm": "Mohammed Gouse"
+  },
+  {
+   "store": "Aptronix Sarath Capital City",
+   "city": "Hyderabad",
+   "arm": "Mohammed Gouse"
+  },
+  {
+   "store": "Aptronix Siddipet",
+   "city": "Siddipet",
+   "arm": "Mohammed Gouse"
+  },
+  {
+   "store": "Aptronix Aerocity",
+   "city": "New Delhi",
+   "arm": "Mohit Kumar"
+  },
+  {
+   "store": "Aptronix Ambience GGN",
+   "city": "GURUGRAM",
+   "arm": "Mohit Kumar"
+  },
+  {
+   "store": "Aptronix Felix Plaza",
+   "city": "GURUGRAM",
+   "arm": "Mohit Kumar"
+  },
+  {
+   "store": "Aptronix Galleria",
+   "city": "GURUGRAM",
+   "arm": "Mohit Kumar"
+  },
+  {
+   "store": "Aptronix SouthEx",
+   "city": "New Delhi",
+   "arm": "Mohit Kumar"
+  },
+  {
+   "store": "Aptronix Vegas",
+   "city": "New Delhi",
+   "arm": "Mohit Kumar"
+  },
+  {
+   "store": "Aptronix AS Rao Nagar",
+   "city": "Hyderabad",
+   "arm": "Naveen Bandi"
+  },
+  {
+   "store": "Aptronix DSL Mall",
+   "city": "Hyderabad",
+   "arm": "Naveen Bandi"
+  },
+  {
+   "store": "Aptronix Hanamkonda",
+   "city": "Warangal",
+   "arm": "Naveen Bandi"
+  },
+  {
+   "store": "Aptronix Jubilee Hills",
+   "city": "Hyderabad",
+   "arm": "Naveen Bandi"
+  },
+  {
+   "store": "Aptronix Kompally",
+   "city": "Hyderabad",
+   "arm": "Naveen Bandi"
+  },
+  {
+   "store": "Aptronix Madinaguda",
+   "city": "Hyderabad",
+   "arm": "Naveen Bandi"
+  },
+  {
+   "store": "Aptronix Parklane",
+   "city": "Hyderabad",
+   "arm": "Naveen Bandi"
+  },
+  {
+   "store": "Aptronix Vanasthalipuram",
+   "city": "Hyderabad",
+   "arm": "Naveen Bandi"
+  },
+  {
+   "store": "Aptronix Warangal",
+   "city": "Warangal",
+   "arm": "Naveen Bandi"
+  },
+  {
+   "store": "Aptronix Kochi",
+   "city": "Kochi",
+   "arm": "Poornesh"
+  },
+  {
+   "store": "Aptronix Bodakdev",
+   "city": "Ahmedabad",
+   "arm": "Sahil Khatuja"
+  },
+  {
+   "store": "Aptronix Bopal",
+   "city": "Ahmedabad",
+   "arm": "Sahil Khatuja"
+  },
+  {
+   "store": "Aptronix Gatlodia",
+   "city": "Ahmedabad",
+   "arm": "Sahil Khatuja"
+  },
+  {
+   "store": "Aptronix Maninagar",
+   "city": "Ahmedabad",
+   "arm": "Sahil Khatuja"
+  },
+  {
+   "store": "Aptronix Naroda",
+   "city": "Ahmedabad",
+   "arm": "Sahil Khatuja"
+  },
+  {
+   "store": "Aptronix Nikol",
+   "city": "Ahmedabad",
+   "arm": "Sahil Khatuja"
+  },
+  {
+   "store": "Aptronix Vijay Cross Road",
+   "city": "Ahmedabad",
+   "arm": "Sahil Khatuja"
+  },
+  {
+   "store": "Aptronix Aspen Vizag",
+   "city": "Vishakapatnam",
+   "arm": "Srinivas Vennela"
+  },
+  {
+   "store": "Aptronix Benz Vijayawada",
+   "city": "Vijayawada",
+   "arm": "Srinivas Vennela"
+  },
+  {
+   "store": "Aptronix NAD",
+   "city": "Vishakapatnam",
+   "arm": "Srinivas Vennela"
+  },
+  {
+   "store": "Aptronix Vizianagaram",
+   "city": "Vizianagaram",
+   "arm": "Srinivas Vennela"
+  },
+  {
+   "store": "Aptronix Eluru Vijayawada",
+   "city": "Vijayawada",
+   "arm": "Stalin Tadikamalla"
+  },
+  {
+   "store": "Aptronix Guntur",
+   "city": "Guntur",
+   "arm": "Stalin Tadikamalla"
+  },
+  {
+   "store": "Aptronix Kakinada",
+   "city": "Kakinada",
+   "arm": "Stalin Tadikamalla"
+  },
+  {
+   "store": "Aptronix MBD",
+   "city": "Ludhiana",
+   "arm": "Subhojit Kundu"
+  },
+  {
+   "store": "Aptronix Pavillion",
+   "city": "Ludhiana",
+   "arm": "Subhojit Kundu"
+  },
+  {
+   "store": "Aptronix Sunview",
+   "city": "Ludhiana",
+   "arm": "Subhojit Kundu"
+  },
+  {
+   "store": "Aptronix Bhimavaram",
+   "city": "Bhimavaram",
+   "arm": "Syed Yusuf"
+  },
+  {
+   "store": "Aptronix Daba Vizag",
+   "city": "Vishakapatnam",
+   "arm": "Syed Yusuf"
+  },
+  {
+   "store": "Aptronix MLBR Vijayawada",
+   "city": "Vijayawada",
+   "arm": "Syed Yusuf"
+  },
+  {
+   "store": "Aptronix Madhurawada",
+   "city": "Vishakapatnam",
+   "arm": "Syed Yusuf"
+  },
+  {
+   "store": "Aptronix Nellore",
+   "city": "Nellore",
+   "arm": "Syed Yusuf"
+  },
+  {
+   "store": "Aptronix Inorbit Mall",
+   "city": "Hyderabad",
+   "arm": "V Abhilash"
+  },
+  {
+   "store": "Aptronix Kondapur",
+   "city": "Hyderabad",
+   "arm": "V Abhilash"
+  },
+  {
+   "store": "Aptronix Kukatpally",
+   "city": "Hyderabad",
+   "arm": "V Abhilash"
+  },
+  {
+   "store": "Aptronix karimnagar",
+   "city": "Karimnagar",
+   "arm": "V Abhilash"
+  },
+  {
+   "store": "Aptronix BLR-PMC",
+   "city": "Bengaluru",
+   "arm": "Vishal Nadar"
+  },
+  {
+   "store": "Aptronix MG Bangalore",
+   "city": "Bengaluru",
+   "arm": "Vishal Nadar"
+  },
+  {
+   "store": "Aptronix Mysore",
+   "city": "Mysore",
+   "arm": "Vishal Nadar"
+  },
+  {
+   "store": "Aptronix VJN Bangalore",
+   "city": "Bengaluru",
+   "arm": "Vishal Nadar"
+  }
+ ]
+}

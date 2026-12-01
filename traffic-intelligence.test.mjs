@@ -34,7 +34,7 @@ test('traffic rows are non-negative and weekly totals match the audited source',
 test('traffic page is wired into public business navigation and applies scoped access',()=>{
   assert.match(html,/data-page="traffic" href="#traffic"/);
   assert.match(html,/id="trafficIntelligenceRoot"/);
-  assert.match(html,/traffic-data\.js\?v=20261130-1/);
+  assert.match(html,/traffic-data\.js\?v=20261201-1/);
   assert.match(html,/traffic-intelligence\.js\?v=20261127-23/);
   assert.match(html,/traffic-intelligence\.css\?v=20261127-16/);
   assert.match(ui,/if\(current\.role==='ARM'\)return ROWS\.filter\(row=>row\.arm===current\.user\)/);

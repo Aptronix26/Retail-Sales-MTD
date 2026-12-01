@@ -185,7 +185,8 @@ def refresh(workbook_path: Path) -> dict:
         if sheet.startswith("Vishal (Kochi"):
             sheet = " Vishal"
         for store in arm.get("stores", []):
-            source_rows = source_people.get((sheet, store["store"]), [])
+            # a store moved to another ARM keeps reading its block from the sheet tab it lives on
+            source_rows = source_people.get((store.get("sourceSheet", sheet), store["store"]), [])
             by_name: dict[str, list[tuple[int, str, dict]]] = {}
             for row in source_rows:
                 by_name.setdefault(norm(row[1]), []).append(row)
