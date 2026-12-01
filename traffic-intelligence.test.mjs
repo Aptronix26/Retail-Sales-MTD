@@ -14,10 +14,10 @@ test('traffic source is reconciled at the expected grain',()=>{
   assert.equal(data.validation.status,'passed');
   assert.equal(data.validation.stores,70);
   assert.equal(data.validation.arms,15);
-  assert.equal(data.rows.length,4480);
+  assert.equal(data.rows.length,4550);
   assert.equal(data.weekRanges.length,10);
   assert.equal(data.weekRanges.filter(week=>week.complete).length,9);
-  assert.deepEqual(JSON.parse(JSON.stringify(data.weekRanges.at(-1))),{week:'W10',start:'2026-11-29',end:'2026-11-29',days:1,complete:false});
+  assert.deepEqual(JSON.parse(JSON.stringify(data.weekRanges.at(-1))),{week:'W10',start:'2026-11-29',end:'2026-11-30',days:2,complete:false});
   assert.equal(data.validation.sourceOnlyStores.length,1);
   assert.equal(data.validation.sourceOnlyStores[0].store,'Aptronix Felix Plaza');
   assert.equal(data.validation.sourceOnlyStores[0].arm,'Mohit Kumar');
@@ -27,14 +27,14 @@ test('traffic rows are non-negative and weekly totals match the audited source',
   assert.ok(data.rows.every(row=>row.traffic>=0));
   const weekly=Object.fromEntries(data.weekRanges.map(week=>[week.week,0]));
   for(const row of data.rows)weekly[row.week]+=row.traffic;
-  assert.deepEqual(weekly,{W1:232132,W2:229020,W3:203399,W4:203181,W5:177768,W6:185182,W7:167837,W8:142623,W9:156531,W10:29126});
-  assert.equal(Object.values(weekly).reduce((a,b)=>a+b,0),1726799);
+  assert.deepEqual(weekly,{W1:232132,W2:229020,W3:203399,W4:203181,W5:177768,W6:185182,W7:167837,W8:142623,W9:156531,W10:47921});
+  assert.equal(Object.values(weekly).reduce((a,b)=>a+b,0),1745594);
 });
 
 test('traffic page is wired into public business navigation and applies scoped access',()=>{
   assert.match(html,/data-page="traffic" href="#traffic"/);
   assert.match(html,/id="trafficIntelligenceRoot"/);
-  assert.match(html,/traffic-data\.js\?v=20261201-1/);
+  assert.match(html,/traffic-data\.js\?v=20261201-2/);
   assert.match(html,/traffic-intelligence\.js\?v=20261127-23/);
   assert.match(html,/traffic-intelligence\.css\?v=20261127-16/);
   assert.match(ui,/if\(current\.role==='ARM'\)return ROWS\.filter\(row=>row\.arm===current\.user\)/);
