@@ -58,6 +58,12 @@ def main(argv):
     m = v["Transaction Type"].eq("Dispatch"); excluded["non_sales_transaction"] = int(m.sum()); v = v[~m]
     a = v.Affordability.fillna("").str.lower()
     v["lob"] = v.Category.map(CAT); v["licLob"] = v.LOB.map(LIC).where(v["Business Unit"].eq("Licenses"))
+    # A few new-device Protect+/AppleCare+ lines come with a blank LOB in the source: take the device from
+    # the item name ("... for Apple Watch ..."). Renewals (Category "Protect+ Renewal") are not new attaches.
+    blank = v["Business Unit"].eq("Licenses") & v.LOB.isna() & v.Category.isin(["Protect+", "AppleCare+"])
+    item = v.Item_Name.fillna("").str.lower()
+    for key, lob in [("for iphone", "iPhone"), ("for mac", "Mac"), ("for ipad", "iPad"), ("for apple watch", "Watch"), ("for airpods", "AirPods")]:
+        v.loc[blank & v.licLob.isna() & item.str.contains(key, regex=False), "licLob"] = lob
     v["isTrade"] = a.str.contains("trade-in"); v["isSwipe"] = a.str.contains("full swipe"); v["isFin"] = a.str.contains("emi|finance|fti") & ~v.isSwipe
     v["q"] = v["Invoice Quantity"]
     core = v[v.lob.notna()]; excluded["non_core_lob"] = int(v.lob.isna().sum())
