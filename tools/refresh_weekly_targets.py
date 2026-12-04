@@ -96,6 +96,19 @@ BLOCKS = {
 }
 
 
+# Staff who left a store while the sheet still carries their row: targets from this week on are dropped
+# (from the staff row and from the store total). Agreed with the business on 4 Dec 2026.
+STAFF_EXITS = {
+    ("Aptronix Parklane", "kajaykumar"): 9,  # K. Ajay Kumar moved to Kompally 23 Nov
+    ("Aptronix MBD", "navneet"): 10,  # Navneet Kumar (2821) moved to Sunview 28 Nov
+}
+
+
+def exited(store: str, label: str) -> bool:
+    start = STAFF_EXITS.get((store, norm(label)))
+    return start is not None and int(WEEK[1:]) >= start
+
+
 def norm(value: object) -> str:
     return re.sub(r"[^a-z0-9]", "", str(value or "").lower())
 
@@ -162,6 +175,8 @@ def source_blocks(workbook) -> tuple[dict, dict]:
                 if row > start and row_label and not label:
                     break
                 values = {lob: number(ws.cell(row, col).value) for lob, col in zip(LOBS, week_cols(WEEK))}
+                if label and exited(store, label):
+                    values = {lob: 0 for lob in LOBS}
                 # Preserve blank-name rows in store totals, but never assign them to a login.
                 for lob in LOBS:
                     sum_by_lob[lob] += values[lob]
