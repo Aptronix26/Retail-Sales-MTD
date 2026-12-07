@@ -96,6 +96,8 @@ BLOCKS = {
 }
 
 
+# NOTE (7 Dec 2026): weekly target syncs now use tools/sync_targets_from_sheet_rows.py, which carries the
+# full set of exit / re-used-row rules. Kept here only for the older xlsx-based refresh.
 # Staff who left a store while the sheet still carries their row: targets from this week on are dropped
 # (from the staff row and from the store total). Agreed with the business on 4 Dec 2026.
 STAFF_EXITS = {
