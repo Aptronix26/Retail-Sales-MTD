@@ -230,10 +230,10 @@
     const sourceCurrent=sum(LOBS.map(lob=>SALES.sourceCoreByWeek?.[model.week]?.[lob]));
     const matchedCurrent=sum(LOBS.map(lob=>SALES.matchedCoreByWeek?.[model.week]?.[lob]));
     const currentCoverage=sourceCurrent?matchedCurrent/sourceCurrent*100:100;
-    const networkStoreCount=new Set((window.STORE_MAP||[]).map(row=>row.store)).size;
+    const networkStoreCount=new Set((window.STORE_MAP||[]).filter(row=>row.channel!=='Online').map(row=>row.store)).size;
     const staffMaster=window.STAFF_MASTER_META||{};
     const sourceValidation=SALES.sourceValidation||{};
-    const publishPassed=networkStoreCount===69&&currentCoverage>=95&&(SALES.mappingIssues||[]).length===0&&sourceValidation.status==='passed';
+    const publishPassed=networkStoreCount===70&&currentCoverage>=95&&(SALES.mappingIssues||[]).length===0&&sourceValidation.status==='passed';
     const source=document.querySelector('.governance-source');if(source)source.textContent='Weekly Sales Intelligence';
     const facts=document.querySelector('.governance-facts');
     if(facts)facts.innerHTML=`<span><b>Sales through</b> ${esc(model.through)} 2026</span><span><b>Week</b> ${esc(model.week)} · ${SALES.weekRanges?.[model.week]?.isComplete?'Complete':'In progress'}</span><span><b>Coverage</b> ${model.stores.size} stores · 5 separate LOB views</span><span><b>Uploaded</b> ${esc(publicationLabel())}</span>`;

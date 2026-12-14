@@ -37,6 +37,9 @@ def read_statement(path):
     return df
 
 def r2(x): return round(float(x), 2)
+BRANCH_RENAME = {"Ecom-TL": "Aptronix E-commerce"}
+NO_TARGET_STORES = {"Aptronix Felix Plaza", "Aptronix E-commerce"}
+
 def iv(x): return int(round(float(x)))
 
 def main(argv):
@@ -47,7 +50,10 @@ def main(argv):
     if until: raw = raw[raw.ds <= until]
     weeks = cur["weekRanges"]; raw["week"] = None
     for w, r in weeks.items(): raw.loc[(raw.ds >= r["start"]) & (raw.ds <= r["end"]), "week"] = w
-    stores = sorted({r["store"] for r in cur["rows"]})
+    target_stores = sorted({r["store"] for r in cur["rows"]})
+    # Stores shown on the site without staff targets: Felix Plaza (opened Sep 2026) and the e-commerce branch.
+    raw["Branch ID"] = raw["Branch ID"].replace(BRANCH_RENAME)
+    stores = sorted(set(target_stores) | NO_TARGET_STORES)
     excluded = {"non_core_lob": 0, "store_without_target": 0, "cancelled_or_hold": 0, "non_sales_transaction": 0}
     v = raw.copy()
     dup_cols = [c for c in v.columns if c not in ("ds", "week")]
@@ -111,7 +117,7 @@ def main(argv):
         rows.append({**r, "achievements": ach})
     is_mapped = core.apply(lambda x: (x["Branch ID"], x["Executive Code"]) in mapped, axis=1) if len(core) else pd.Series(dtype=bool)
     def by_week(d): return {w: {l: iv(d[(d.week == w) & (d.lob == l)].q.sum()) for l in LOBS} for w in weeks}
-    um = core[~is_mapped]
+    um = core[~is_mapped & ~core["Branch ID"].isin(NO_TARGET_STORES)]
     unmapped = []
     for (s, e, c), d in um.groupby(["Branch ID", "Executive", "Executive Code"]):
         lu = {l: iv(d[d.lob == l].q.sum()) for l in LOBS}
@@ -128,7 +134,7 @@ def main(argv):
            "validCoreRowCount": int(len(core)), "rows": rows, "mappingIssues": [],
            "sourceCoreByWeek": by_week(core), "matchedCoreByWeek": by_week(core[is_mapped]), "unmappedCoreByWeek": by_week(um),
            "unmappedExecutives": unmapped, "excludedRows": excluded, "commercialByStoreWeek": store_week,
-           "sourceValidation": {"status": "passed" if not [d for d in all_days if d not in set(dates)] else "failed", "criticalIssues": [], "sourceRows": raw_rows, "processedRows": int(len(raw) - (raw_dups if legacy else 0)), "dateStart": dates[0], "dateEnd": as_of, "missingDates": [d for d in all_days if d not in set(dates)], "overlapDates": [], "exactDuplicateRows": 0, "rawExactDuplicateRows": raw_dups, "deduplicatedRows": raw_dups if legacy else 0, "identicalLinesKept": 0 if legacy else raw_dups, "missingExecutiveRows": int((v["Executive"] == "").sum()), "blankSourceLobRows": int(core.LOB.isna().sum()), "excludedStoreRows": excluded["store_without_target"], "latestWeekStores": int(v[v.week == latest_week]["Branch ID"].nunique()), "targetStores": len(stores), "saleUnits": sale_units, "returnUnits": return_units, "returnRate": round(return_units / sale_units * 100, 2) if sale_units else 0}}
+           "sourceValidation": {"status": "passed" if not [d for d in all_days if d not in set(dates)] else "failed", "criticalIssues": [], "sourceRows": raw_rows, "processedRows": int(len(raw) - (raw_dups if legacy else 0)), "dateStart": dates[0], "dateEnd": as_of, "missingDates": [d for d in all_days if d not in set(dates)], "overlapDates": [], "exactDuplicateRows": 0, "rawExactDuplicateRows": raw_dups, "deduplicatedRows": raw_dups if legacy else 0, "identicalLinesKept": 0 if legacy else raw_dups, "missingExecutiveRows": int((v["Executive"] == "").sum()), "blankSourceLobRows": int(core.LOB.isna().sum()), "excludedStoreRows": excluded["store_without_target"], "latestWeekStores": int(v[v.week == latest_week]["Branch ID"].nunique()), "targetStores": len(target_stores), "noTargetStores": sorted(NO_TARGET_STORES), "saleUnits": sale_units, "returnUnits": return_units, "returnRate": round(return_units / sale_units * 100, 2) if sale_units else 0}}
     if check_only:
         json.dump({**new, "commercialByExecutiveWeek": exec_week, "productByStoreWeek": products}, open("/tmp/sales_check.json", "w")); print("check written"); return
     dump = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":"))
