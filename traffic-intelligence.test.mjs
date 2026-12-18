@@ -14,10 +14,10 @@ test('traffic source is reconciled at the expected grain',()=>{
   assert.equal(data.validation.status,'passed');
   assert.equal(data.validation.stores,70);
   assert.equal(data.validation.arms,15);
-  assert.equal(data.rows.length,5600);
+  assert.equal(data.rows.length,5740);
   assert.equal(data.weekRanges.length,12);
   assert.equal(data.weekRanges.filter(week=>week.complete).length,11);
-  assert.deepEqual(JSON.parse(JSON.stringify(data.weekRanges.at(-1))),{week:'W12',start:'2026-12-13',end:'2026-12-15',days:3,complete:false});
+  assert.deepEqual(JSON.parse(JSON.stringify(data.weekRanges.at(-1))),{week:'W12',start:'2026-12-13',end:'2026-12-17',days:5,complete:false});
   assert.equal(data.validation.sourceOnlyStores.length,1);
   assert.equal(data.validation.sourceOnlyStores[0].store,'Aptronix Felix Plaza');
   assert.equal(data.validation.sourceOnlyStores[0].arm,'Mohit Kumar');
@@ -27,14 +27,14 @@ test('traffic rows are non-negative and weekly totals match the audited source',
   assert.ok(data.rows.every(row=>row.traffic>=0));
   const weekly=Object.fromEntries(data.weekRanges.map(week=>[week.week,0]));
   for(const row of data.rows)weekly[row.week]+=row.traffic;
-  assert.deepEqual(weekly,{W1:232132,W2:229020,W3:203399,W4:203181,W5:177768,W6:185182,W7:167837,W8:142623,W9:156531,W10:147263,W11:143436,W12:60083});
-  assert.equal(Object.values(weekly).reduce((a,b)=>a+b,0),2048455);
+  assert.deepEqual(weekly,{W1:232132,W2:229020,W3:203399,W4:203181,W5:177768,W6:185182,W7:167837,W8:142623,W9:156531,W10:147263,W11:143436,W12:95396});
+  assert.equal(Object.values(weekly).reduce((a,b)=>a+b,0),2083768);
 });
 
 test('traffic page is wired into public business navigation and applies scoped access',()=>{
   assert.match(html,/data-page="traffic" href="#traffic"/);
   assert.match(html,/id="trafficIntelligenceRoot"/);
-  assert.match(html,/traffic-data\.js\?v=20261216-2/);
+  assert.match(html,/traffic-data\.js\?v=20261218-1/);
   assert.match(html,/traffic-intelligence\.js\?v=20261207-1/);
   assert.match(html,/traffic-intelligence\.css\?v=20261127-16/);
   assert.match(ui,/if\(current\.role==='ARM'\)return ROWS\.filter\(row=>row\.arm===current\.user\)/);
