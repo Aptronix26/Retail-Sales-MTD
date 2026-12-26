@@ -132,7 +132,7 @@ def main(argv):
            "weekRanges": {w: {**r, "isComplete": r["end"] <= as_of} for w, r in weeks.items()},
            "sourceRowCount": int(len(v) + excluded["store_without_target"] + excluded["cancelled_or_hold"] + excluded["non_sales_transaction"]),
            "validCoreRowCount": int(len(core)), "rows": rows, "mappingIssues": [],
-           "sourceCoreByWeek": by_week(core), "matchedCoreByWeek": by_week(core[is_mapped]), "unmappedCoreByWeek": by_week(um),
+           "sourceCoreByWeek": by_week(core[~core["Branch ID"].isin(NO_TARGET_STORES)]), "matchedCoreByWeek": by_week(core[is_mapped & ~core["Branch ID"].isin(NO_TARGET_STORES)]), "unmappedCoreByWeek": by_week(um),
            "unmappedExecutives": unmapped, "excludedRows": excluded, "commercialByStoreWeek": store_week,
            "sourceValidation": {"status": "passed" if not [d for d in all_days if d not in set(dates)] else "failed", "criticalIssues": [], "sourceRows": raw_rows, "processedRows": int(len(raw) - (raw_dups if legacy else 0)), "dateStart": dates[0], "dateEnd": as_of, "missingDates": [d for d in all_days if d not in set(dates)], "overlapDates": [], "exactDuplicateRows": 0, "rawExactDuplicateRows": raw_dups, "deduplicatedRows": raw_dups if legacy else 0, "identicalLinesKept": 0 if legacy else raw_dups, "missingExecutiveRows": int((v["Executive"] == "").sum()), "blankSourceLobRows": int(core.LOB.isna().sum()), "excludedStoreRows": excluded["store_without_target"], "latestWeekStores": int(v[v.week == latest_week]["Branch ID"].nunique()), "targetStores": len(target_stores), "noTargetStores": sorted(NO_TARGET_STORES), "saleUnits": sale_units, "returnUnits": return_units, "returnRate": round(return_units / sale_units * 100, 2) if sale_units else 0}}
     if check_only:
