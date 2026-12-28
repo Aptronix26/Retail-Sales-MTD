@@ -5,12 +5,16 @@ import vm from 'node:vm';
 
 const context={window:{}};
 vm.createContext(context);
-vm.runInContext(fs.readFileSync(new URL('./traffic-data.js',import.meta.url),'utf8'),context);
+// Q1'27 is frozen in q1/: its audited totals are checked there. The live root holds the current quarter.
+vm.runInContext(fs.readFileSync(new URL('./q1/traffic-data.js',import.meta.url),'utf8'),context);
 const data=context.window.TRAFFIC_INTELLIGENCE;
+const liveContext={window:{}};vm.createContext(liveContext);
+vm.runInContext(fs.readFileSync(new URL('./traffic-data.js',import.meta.url),'utf8'),liveContext);
+const live=liveContext.window.TRAFFIC_INTELLIGENCE;
 const html=fs.readFileSync(new URL('./index.html',import.meta.url),'utf8');
 const ui=fs.readFileSync(new URL('./traffic-intelligence.js',import.meta.url),'utf8');
 
-test('traffic source is reconciled at the expected grain',()=>{
+test('Q1 traffic source is reconciled at the expected grain',()=>{
   assert.equal(data.validation.status,'passed');
   assert.equal(data.validation.stores,70);
   assert.equal(data.validation.arms,15);
@@ -23,7 +27,16 @@ test('traffic source is reconciled at the expected grain',()=>{
   assert.equal(data.validation.sourceOnlyStores[0].arm,'Mohit Kumar');
 });
 
-test('traffic rows are non-negative and weekly totals match the audited source',()=>{
+test('live quarter traffic is a clean daily store grid',()=>{
+  assert.equal(live.validation.status,'passed');
+  assert.equal(live.validation.stores,70);
+  const days=new Set(live.rows.map(row=>row.date));
+  assert.equal(live.rows.length,days.size*70);
+  assert.ok(live.rows.every(row=>Number.isInteger(row.traffic)&&row.traffic>=0));
+  assert.ok(live.periodStart<=live.periodEnd && live.weekRanges[0].start===live.periodStart);
+});
+
+test('Q1 traffic rows are non-negative and weekly totals match the audited source',()=>{
   assert.ok(data.rows.every(row=>row.traffic>=0));
   const weekly=Object.fromEntries(data.weekRanges.map(week=>[week.week,0]));
   for(const row of data.rows)weekly[row.week]+=row.traffic;
@@ -34,7 +47,7 @@ test('traffic rows are non-negative and weekly totals match the audited source',
 test('traffic page is wired into public business navigation and applies scoped access',()=>{
   assert.match(html,/data-page="traffic" href="#traffic"/);
   assert.match(html,/id="trafficIntelligenceRoot"/);
-  assert.match(html,/traffic-data\.js\?v=20261228-1/);
+  assert.match(html,/traffic-data\.js\?v=[0-9a-z-]+/);
   assert.match(html,/traffic-intelligence\.js\?v=20261207-1/);
   assert.match(html,/traffic-intelligence\.css\?v=20261127-16/);
   assert.match(ui,/if\(current\.role==='ARM'\)return ROWS\.filter\(row=>row\.arm===current\.user\)/);
@@ -79,12 +92,12 @@ test('day-wise store revenue comes from the raw invoice statement and is complet
   assert.equal(daily.basis,'raw');
   assert.ok(html.includes('store-daily-revenue.js'));
   assert.deepEqual(JSON.parse(JSON.stringify(daily.missingDates)),[]);
-  assert.ok(daily.coverageStart<=data.periodStart&&daily.coverageEnd>=data.asOfDate,'revenue must cover the traffic period');
+  assert.ok(daily.coverageStart<=live.periodStart&&daily.coverageEnd>=live.asOfDate,'revenue must cover the traffic period');
   const storeTotal=daily.rows.reduce((t,r)=>t+r.netRevenue,0),onlineTotal=daily.rows.reduce((t,r)=>t+r.onlineRevenue,0);
   assert.ok(Math.abs(storeTotal-daily.totals.storeRevenue)<5);assert.ok(Math.abs(onlineTotal-daily.totals.onlineRevenue)<5);
   const key=v=>v.toLowerCase().replace(/^aptronix\s+/,'').replace(/[^a-z0-9]+/g,'');
   const revenueStores=new Set(daily.rows.map(r=>key(r.store)));
-  for(const store of new Set(data.rows.map(r=>r.store)))assert.ok(revenueStores.has(key(store)),`no revenue for ${store}`);
+  for(const store of new Set(live.rows.map(r=>r.store)))assert.ok(revenueStores.has(key(store)),`no revenue for ${store}`);
 });
 
 test('zero-footfall days (ST issue) are highlighted but still included in comparisons',()=>{

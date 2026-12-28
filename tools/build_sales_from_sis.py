@@ -44,13 +44,15 @@ def iv(x): return int(round(float(x)))
 
 def main(argv):
     path = argv[0]; until = argv[argv.index("--until") + 1] if "--until" in argv else None
-    legacy = "--legacy-dedup" in argv; check_only = "--check-only" in argv
+    legacy = "--legacy-dedup" in argv; check_only = "--check-only" in argv; online_separate = "--online-separate" in argv
     cur = load_current(); raw = read_statement(path)
     raw_rows = len(raw)
     if until: raw = raw[raw.ds <= until]
     weeks = cur["weekRanges"]; raw["week"] = None
     for w, r in weeks.items(): raw.loc[(raw.ds >= r["start"]) & (raw.ds <= r["end"]), "week"] = w
-    target_stores = sorted({r["store"] for r in cur["rows"]})
+    # Store list comes from the targets file (every target store, even one whose staff rows are empty).
+    _t = open("weekly-targets.js").read(); _t = json.loads(_t[_t.index("=") + 1:].strip().rstrip(";"))
+    target_stores = sorted({r["store"] for r in cur["rows"]} | {st["store"] for a in _t["arms"] for st in a["stores"]})
     # Stores shown on the site without staff targets: Felix Plaza (opened Sep 2026) and the e-commerce branch.
     raw["Branch ID"] = raw["Branch ID"].replace(BRANCH_RENAME)
     stores = sorted(set(target_stores) | NO_TARGET_STORES)
@@ -62,6 +64,16 @@ def main(argv):
     m = ~v["Branch ID"].isin(stores); excluded["store_without_target"] = int(m.sum()); v = v[~m]
     m = v.Status.isin(["Cancelled", "Hold"]); excluded["cancelled_or_hold"] = int(m.sum()); v = v[~m]
     m = v["Transaction Type"].eq("Dispatch"); excluded["non_sales_transaction"] = int(m.sum()); v = v[~m]
+    # Q2'27 onward (--online-separate): stores' online orders are kept out of store/staff sales and achievement
+    # and reported on their own line, because the daily statements do not carry them (they arrive later in the quarter file).
+    online_rows = []
+    if online_separate:
+        m = v["Voucher Type"].fillna("").astype(str).str.strip().eq("Tax Invoice - Online") & ~v["Branch ID"].isin(NO_TARGET_STORES)
+        o = v[m].copy(); excluded["online_orders_separate"] = int(m.sum()); v = v[~m]
+        o["lob"] = o.Category.map(CAT)
+        for (st, wk), d in o.groupby(["Branch ID", "week"]):
+            online_rows.append({"store": st, "week": wk, "revenue": r2(d.Total.sum()), "lobUnits": {l: iv(d[d.lob == l]["Invoice Quantity"].sum()) for l in LOBS}})
+        online_rows.sort(key=lambda r: (r["store"], int(r["week"][1:])))
     a = v.Affordability.fillna("").str.lower()
     v["lob"] = v.Category.map(CAT); v["licLob"] = v.LOB.map(LIC).where(v["Business Unit"].eq("Licenses"))
     # A few new-device Protect+/AppleCare+ lines come with a blank LOB in the source: take the device from
@@ -130,10 +142,10 @@ def main(argv):
     new = {**{k: cur[k] for k in cur if k not in ("commercialByExecutiveWeek", "productByStoreWeek")},
            "version": datetime.date.today().isoformat(), "asOfDate": as_of,
            "weekRanges": {w: {**r, "isComplete": r["end"] <= as_of} for w, r in weeks.items()},
-           "sourceRowCount": int(len(v) + excluded["store_without_target"] + excluded["cancelled_or_hold"] + excluded["non_sales_transaction"]),
+           "sourceRowCount": int(len(v) + excluded["store_without_target"] + excluded["cancelled_or_hold"] + excluded["non_sales_transaction"] + excluded.get("online_orders_separate", 0)),
            "validCoreRowCount": int(len(core)), "rows": rows, "mappingIssues": [],
            "sourceCoreByWeek": by_week(core[~core["Branch ID"].isin(NO_TARGET_STORES)]), "matchedCoreByWeek": by_week(core[is_mapped & ~core["Branch ID"].isin(NO_TARGET_STORES)]), "unmappedCoreByWeek": by_week(um),
-           "unmappedExecutives": unmapped, "excludedRows": excluded, "commercialByStoreWeek": store_week,
+           "unmappedExecutives": unmapped, "excludedRows": excluded, "commercialByStoreWeek": store_week, "onlineByStoreWeek": online_rows, "onlinePolicy": "separate" if online_separate else "in_store_sales",
            "sourceValidation": {"status": "passed" if not [d for d in all_days if d not in set(dates)] else "failed", "criticalIssues": [], "sourceRows": raw_rows, "processedRows": int(len(raw) - (raw_dups if legacy else 0)), "dateStart": dates[0], "dateEnd": as_of, "missingDates": [d for d in all_days if d not in set(dates)], "overlapDates": [], "exactDuplicateRows": 0, "rawExactDuplicateRows": raw_dups, "deduplicatedRows": raw_dups if legacy else 0, "identicalLinesKept": 0 if legacy else raw_dups, "missingExecutiveRows": int((v["Executive"] == "").sum()), "blankSourceLobRows": int(core.LOB.isna().sum()), "excludedStoreRows": excluded["store_without_target"], "latestWeekStores": int(v[v.week == latest_week]["Branch ID"].nunique()), "targetStores": len(target_stores), "noTargetStores": sorted(NO_TARGET_STORES), "saleUnits": sale_units, "returnUnits": return_units, "returnRate": round(return_units / sale_units * 100, 2) if sale_units else 0}}
     if check_only:
         json.dump({**new, "commercialByExecutiveWeek": exec_week, "productByStoreWeek": products}, open("/tmp/sales_check.json", "w")); print("check written"); return
