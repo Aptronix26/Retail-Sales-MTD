@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Q2'27 Sales Plan</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f6fb,#0b1220);--card:light-dark(#fff,#131d2f);--ink:light-dark(#101828,#eef2f8);--mut:light-dark(#566176,#a3afc2);--line:light-dark(#dfe4ec,#26344b);--navy:light-dark(#0b1f3a,#081528);--ach:light-dark(#2563eb,#5b8ff5);--tgt:light-dark(#b8c2d1,#4a5a74);--g:light-dark(#166534,#86e0a6);--gb:light-dark(#dcf5e5,#12372a);--a:light-dark(#8a4b00,#f5c778);--ab:light-dark(#fdf0d5,#3d2e12);--r:light-dark(#a81b1b,#ffaaa5);--rb:light-dark(#fde3e3,#431c20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,"Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:auto;padding:0 16px}h1{font-size:clamp(24px,4vw,34px);line-height:1.1;margin:0}h2{font-size:19px;margin:0 0 4px}p{margin:0}.m{color:var(--mut);font-size:13.5px}
+section{background:var(--card);border-radius:12px;padding:18px;margin:16px 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<style>header{background:var(--navy);color:#fff;padding:24px 0 0}header .m{color:#b9c6da;margin-top:6px}
+nav{display:flex;gap:4px;overflow-x:auto;margin-top:16px}nav button{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:9px 9px 0 0;background:none;color:#c8d3e4;font:600 14.5px inherit;font-family:inherit;cursor:pointer}nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.f[hidden]{display:none}.f:not([hidden]){display:flex;flex-wrap:wrap;gap:10px;padding:14px 0 0}.f label{font-size:13px;color:var(--mut);flex:1 1 150px;max-width:240px}select,input{display:block;width:100%;min-height:44px;font:16px inherit;font-family:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:0 10px}:focus-visible{outline:3px solid var(--ach);outline-offset:1px}</style>
+<header><div class="w"><h1>Q2'27 Sales Plan: target vs achievement</h1><p class="m" id="sub"></p><nav role="tablist" id="nav"></nav></div></header>
+<main class="w"><div class="f">
+<label>Period<select id="fp"></select></label><label>Category<select id="fc"></select></label><label>Show<select id="fm"><option value="v">Value (₹)</option><option value="u">Units</option></select></label><label>Stores<select id="fs"></select></label><label>ARM<select id="fa"></select></label></div>
+<style>.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px}.k b{display:block;font-size:clamp(22px,3vw,32px);line-height:1.2}.k span{font-size:13.5px;color:var(--mut)}
+.scroll{overflow-x:auto;margin-top:12px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th{font-size:13px;color:var(--mut);font-weight:600;vertical-align:bottom}th button{all:unset;cursor:pointer;min-height:28px}th button:focus-visible{outline:3px solid var(--ach)}.name{text-align:left;position:sticky;left:0;background:var(--card);white-space:normal;min-width:130px}th.gh{text-align:center;color:var(--ink);font-size:14px}.grp th,.grp td{padding-inline:7px}.grp tr>:nth-child(4n+2):not(.gh),.gh{border-left:2px solid var(--line)}tr.t td{font-weight:700;border-top:2px solid var(--mut)}
+.p{display:inline-block;min-width:62px;padding:1px 8px;border-radius:20px;font-weight:600;text-align:center}.p.g{color:var(--g);background:var(--gb)}.p.a{color:var(--a);background:var(--ab)}.p.r{color:var(--r);background:var(--rb)}.p.n{color:var(--mut)}
+.bar{display:grid;grid-template-columns:minmax(96px,170px) 1fr 74px;gap:10px;align-items:center;padding:6px 0;font-size:14px}.trk{position:relative;height:22px}.trk i{position:absolute;left:0;border-radius:0 4px 4px 0}.trk .x{top:0;height:9px;background:var(--tgt)}.trk .y{top:11px;height:9px;background:var(--ach)}.bar>:last-child{text-align:right}
+.lg{display:flex;gap:16px;font-size:13px;color:var(--mut);margin:8px 0}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:16px}.g2 section{margin:0}.col{display:flex;align-items:flex-end;gap:6px;height:200px;border-bottom:1px solid var(--line);margin-top:12px}.col div{flex:1;display:flex;align-items:flex-end;gap:2px;height:100%}.col i{flex:1;border-radius:4px 4px 0 0}.cl{display:flex;gap:6px;font-size:13px;color:var(--mut);text-align:center}.cl span{flex:1}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 10px;border-radius:7px;display:none;z-index:9;max-width:240px;white-space:pre-line}details{margin:16px 0 40px}summary{cursor:pointer;min-height:44px;font-weight:600}details li{margin:6px 0;max-width:75ch}.srch{max-width:280px;margin-top:10px}
+@media(max-width:600px){section{padding:14px}th,td{padding:7px 8px}.name{min-width:112px;max-width:130px}.f label{flex-basis:44%}.col{gap:3px}.cl{gap:3px}.cl span{font-size:11px}}</style>
+<div id="v" role="tabpanel"></div>
+<details><summary>How these numbers are worked out</summary><ul class="m">
+<li>Targets are from the JFM27 Main Targets file: 33,000 iPhone, 7,500 Mac, 5,500 iPad, 3,000 Watch, 8,200 AirPods across 70 stores and Ecom.</li>
+<li>Target to date spreads each week's target evenly over its 7 days. On pace % is achieved ÷ target to date: green 100% and above, amber 85% to 99.9%, red below 85%.</li>
+<li>Value target is units × planned selling price, plus 2.3% 3rd party accessories, 2.5% Apple accessories and 3.6% licence on every store.</li>
+<li>Achievement is net of returns, including GST. Cancelled, hold and dispatch lines are excluded. Licence includes Protect+, AppleCare+ and Microsoft. 3rd party accessories includes Beats, carry bags and bill charges.</li>
+<li>Contribution % compares each store's or ARM's planned share of the total with its share of what has been sold.</li></ul></details></main>
+<div id="tip"></div>
+<script src="./data.js?v=20261231-1"></script>
+<script>
+// Opened on its own, go to the dashboard, where people log in. Inside it, wait to be told which stores to show.
+if(window.parent===window)location.replace('../#salesplan');
+else{document.documentElement.dataset.theme='light';addEventListener('message',e=>{if(e.source===window.parent&&e.data&&e.data.salesPlanScope&&!window.__on){window.__on=1;start(e.data.salesPlanScope)}});parent.postMessage({salesPlan:'ready'},'*')}
+function start(SC){
+const D=window.SALES_PLAN_DATA;if(!SC.all)D.stores=D.stores.filter(x=>SC.stores.includes(x.s));
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const day=s=>Date.UTC(...s.split('-').map((n,i)=>i==1?n-1:+n))/864e5,s0=day(D.start),el=[...Array(13)].map((_,w)=>Math.max(0,Math.min(7,day(D.asOf)-s0-7*w+1))/7);
+const df=n=>new Date(n*864e5).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'}),cur=Math.max(0,el.filter(x=>x>0).length-1);
+const A={},DD={};for(const x of D.day){const i=day(x.d)-s0,w=Math.floor(i/7),a=(A[x.s]??={})[w]??={u:[0,0,0,0,0],v:Array(8).fill(0)};x.u.forEach((n,k)=>a.u[k]+=n);x.v.forEach((n,k)=>a.v[k]+=n);(DD[x.s]??={})[i]=x}
+const nd=day(D.asOf)-s0+1;
+const CATS=[...D.cat,'3rd party accessories','Apple accessories','Licence'],EX=[0,0,0,0,0,.023,.025,.036],sh=s=>s.replace(/^Aptronix /,'');
+const st={tab:'dashboard',p:'q',c:'all',m:'v',s:'all',a:'all',sort:'due',dir:-1,by:'arm',q:''};
+const TABS=[['dashboard','Main dashboard'],['plan','Plan summary'],['category','Category wise'],['store','Store wise'],['week','Week wise'],['day','Day wise'],['arm','ARM wise'],['contribution','Contribution %']].filter(t=>SC.all||t[0]!='plan');
+const uq=k=>[...new Set(D.stores.map(x=>x[k]))];
+const opt=(a)=>a.map(([v,t])=>`<option value="${E(v)}">${E(t)}</option>`).join('');
+window.__d=()=>[...Array(nd).keys()].map(i=>sumD(D.stores,cl(),i));$('fp').innerHTML=opt([['q','Quarter to date'],...el.map((_,w)=>[w,`W${w+1} (${df(s0+7*w)} – ${df(s0+7*w+6)})`])]);
+const stores=()=>{const xs=D.stores.filter(x=>st.a=='all'||x.a==st.a),rg=[...new Set(xs.map(x=>x.r))],all=st.a=='all';
+ const ok=st.s=='all'||(all&&['retail','ng'].includes(st.s))||(all&&st.s.startsWith('r:'))||xs.some(x=>'s:'+x.s==st.s);if(!ok)st.s='all';
+ $('fs').innerHTML=(all&&SC.all?`<optgroup label="Groups">${opt([['all','All: 70 stores + Ecom'],['retail','70 retail stores'],['ng','North + Gujarat (20)'],...rg.filter(r=>r!='Ecom').map(r=>['r:'+r,`${r}, all ${xs.filter(x=>x.r==r).length} stores`])])}</optgroup>`:opt([['all',all?`All ${xs.length} stores`:`All ${xs.length} of ${st.a}'s stores`]]))
+ +rg.map(r=>`<optgroup label="${E(r)} stores">${opt(xs.filter(x=>x.r==r).map(x=>['s:'+x.s,x.s]).sort((a,b)=>a[1].localeCompare(b[1])))}</optgroup>`).join('');$('fs').value=st.s};
+$('fa').innerHTML=opt([['all',SC.all?'All ARMs':'All'],...uq('a').filter(a=>a!='Ecom').map(a=>[a,a])]);
+const cats=()=>{$('fc').innerHTML=opt([['all',st.m=='v'?'All categories':'All 5 categories'],...CATS.slice(0,st.m=='v'?8:5).map((c,i)=>[i,c])]);$('fc').value=st.c};
+const inS=x=>(st.a=='all'||x.a==st.a)&&(st.s=='all'||(st.s=='retail'?x.r!='Ecom':st.s=='ng'?x.r=='North'||x.r=='Gujarat':st.s[0]=='s'?'s:'+x.s==st.s:x.r==st.s.slice(2)));
+const cl=(c=st.c)=>c=='all'?(st.m=='v'?[0,1,2,3,4,5,6,7]:[0,1,2,3,4]):[+c];
+// one cell: full target, target to date, achieved
+function one(x,c,w){const q=w=='q',v=st.m=='v';if(c>=5){let r=[0,0,0];for(let k=0;k<5;k++){const o=one(x,k,w);r[0]+=o[0]*EX[c];r[1]+=o[1]*EX[c]}
+ for(const i of q?el.keys():[w]){const a=A[x.s]?.[i];if(a)r[2]+=a.v[c]}return r}
+ const t=x.t[c]*(v?D.asp[c]:1),P=D.phase[c];let r=q?[t,0,0]:[t*P[w],t*P[w]*el[w],0];
+ if(q)P.forEach((p,i)=>r[1]+=t*p*el[i]);for(const i of q?el.keys():[w]){const a=A[x.s]?.[i];if(a)r[2]+=(v?a.v:a.u)[c]}return r}
+const sum=(xs,cs=cl(),w=st.p)=>{const r=[0,0,0];for(const x of xs)for(const c of cs)one(x,c,w).forEach((n,i)=>r[i]+=n);return r};
+const F=n=>{const s=n<0?'−':'';n=Math.abs(n);if(st.m=='u')return s+Math.round(n).toLocaleString('en-IN');return s+'₹'+(n>=1e7?(n/1e7).toFixed(2)+' Cr':(n/1e5).toFixed(1)+' L')};
+const pc=(a,b)=>b?(a/b*100).toFixed(1)+'%':'–',pill=(a,b)=>{if(!b)return'<span class="p n">–</span>';const p=a/b;return`<span class="p ${p>=1?'g':p>=.85?'a':'r'}">${pc(a,b)}</span>`};
+const H=()=>[['name','Name'],['full',st.p=='q'?'Qtr target':'Week target'],['due','Target to date'],['ach','Achieved'],['pf',st.p=='q'?'Ach % of qtr':'Ach % of week'],['pp','On pace %'],['gap','Gap to date'],['bal','Balance']];
+const val={name:r=>r.n,full:r=>r.v[0],due:r=>r.v[1],ach:r=>r.v[2],pf:r=>r.v[2]/(r.v[0]||1),pp:r=>r.v[2]/(r.v[1]||1e-9),gap:r=>r.v[2]-r.v[1],bal:r=>r.v[0]-r.v[2]};
+const tds=v=>`<td>${F(v[0])}</td><td>${F(v[1])}</td><td>${F(v[2])}</td><td>${pc(v[2],v[0])}</td><td>${pill(v[2],v[1])}</td><td>${F(v[2]-v[1])}</td><td>${F(Math.max(0,v[0]-v[2]))}</td>`;
+function table(rs,label,tot,sortable){if(sortable)rs=[...rs].sort((a,b)=>{const x=val[st.sort](a),y=val[st.sort](b);return(x>y?1:x<y?-1:0)*st.dir});
+ return`<div class="scroll"><table><thead><tr>${H().map(([k,t],i)=>`<th class="${i?'':'name'}" ${sortable&&st.sort==k?`aria-sort="${st.dir>0?'ascending':'descending'}"`:''}>${sortable?`<button data-s="${k}">${i?t:label}${st.sort==k?(st.dir>0?' ▲':' ▼'):''}</button>`:i?t:label}</th>`).join('')}</tr></thead><tbody>${rs.map(r=>`<tr><td class="name">${E(r.n)}${r.sub?`<br><span class="m">${E(r.sub)}</span>`:''}</td>${tds(r.v)}</tr>`).join('')}${tot?`<tr class="t"><td class="name">Total</td>${tds(tot)}</tr>`:''}</tbody></table></div>`}
+const LG='<div class="lg"><span><i style="background:var(--tgt)"></i>Target to date</span><span><i style="background:var(--ach)"></i>Achieved</span></div>';
+const tip=(n,v)=>`data-t="${E(n)}\nTarget to date ${F(v[1])}\nAchieved ${F(v[2])}\nOn pace ${pc(v[2],v[1])}"`;
+const bars=rs=>{const M=Math.max(1e-9,...rs.flatMap(r=>[r.v[1],r.v[2]]));return LG+rs.map(r=>`<div class="bar" tabindex="0" ${tip(r.n,r.v)}><span>${E(r.n)}</span><span class="trk"><i class="x" style="width:${Math.max(0,r.v[1]/M*100)}%"></i><i class="y" style="width:${Math.max(0,r.v[2]/M*100)}%"></i></span><span>${pill(r.v[2],r.v[1])}</span></div>`).join('')};
+const grp=(xs,k,cs)=>[...new Set(xs.map(x=>x[k]))].map(n=>({n,v:sum(xs.filter(x=>x[k]==n),cs)}));
+const crow=xs=>cl().map(c=>({n:CATS[c],v:sum(xs,[c])}));
+const weeks=xs=>el.map((_,w)=>({n:`W${w+1}`,sub:`${df(s0+7*w)} – ${df(s0+7*w+6)}`,v:sum(xs,cl(),w)}));
+const columns=xs=>{const r=weeks(xs),M=Math.max(1e-9,...r.flatMap(x=>[x.v[0],x.v[2]]));return`<div class="lg"><span><i style="background:var(--tgt)"></i>Week target</span><span><i style="background:var(--ach)"></i>Achieved</span></div><div class="col">${r.map(x=>`<div tabindex="0" data-t="${x.n} (${x.sub})\nTarget ${F(x.v[0])}\nAchieved ${F(x.v[2])}\n${pc(x.v[2],x.v[0])} of week"><i style="height:${x.v[0]/M*100}%;background:var(--tgt)"></i><i style="height:${Math.max(0,x.v[2])/M*100}%;background:var(--ach)"></i></div>`).join('')}</div><div class="cl">${r.map(x=>`<span>${x.n}</span>`).join('')}</div>`};
+const what=()=>(st.c=='all'?(st.m=='v'?'Total revenue':'Units, all 5 categories'):CATS[st.c]+(st.m=='v'?' value':' units'));
+const LV=[['Team target',[33000,7500,5500,3000,8200]],['Must Do Actual',[32000,7000,4500,3000,7200]],['Apple target',[33500,12000,6000,3000,8800]]],MO=[['Jan',.436,0,5],['Feb',.279,5,9],['Mar',.285,9,13]];
+const sumW=(c,a,b)=>{const r=[0,0,0];for(let w=a;w<b;w++)sum(D.stores,c,w).forEach((n,i)=>r[i]+=n);return r};
+const as=(m,fn)=>{const o=[st.m,st.p];st.m=m;st.p='q';const r=fn();[st.m,st.p]=o;return r};
+const tbl=(h,rs,g='')=>`<div class="scroll"><table${g?' class="grp"':''}><thead>${g}<tr>${h.map((x,i)=>`<th class="${i?'':'name'}">${x}</th>`).join('')}</tr></thead><tbody>${rs.map(r=>`<tr class="${r[0]=='Total'?'t':''}">${r.map((x,i)=>`<td class="${i?'':'name'}">${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const PLAN={
+levels(m){return as(m,()=>{const v=m=='v',due=D.phase.map(p=>p.reduce((s,x,i)=>s+x*el[i],0)),ach=k=>sum(D.stores,[k])[2],rs=D.cat.map((c,k)=>({n:c,q:LV.map(l=>l[1][k]*(v?D.asp[k]:1)),a:ach(k)}));rs.forEach((r,k)=>r.d=r.q.map(x=>x*due[k]));
+ const add=(n,x)=>({n,q:LV.map((_,j)=>x.reduce((s,r)=>s+r.q[j],0)),d:LV.map((_,j)=>x.reduce((s,r)=>s+r.d[j],0)),a:x.reduce((s,r)=>s+r.a,0)});
+ if(v)rs.push(...[5,6,7].map(k=>{const c=add(CATS[k],rs.slice(0,5));c.q=c.q.map(x=>x*EX[k]);c.d=c.d.map(x=>x*EX[k]);c.a=ach(k);return c}));rs.push(add('Total',rs));
+ return{rs,html:tbl(['Category',...LV.flatMap(()=>['Qtr target','To date','Achieved','On pace %'])],rs.map(r=>[r.n,...LV.flatMap((_,j)=>[F(r.q[j]),F(r.d[j]),`<b>${F(r.a)}</b>`,pill(r.a,r.d[j])])]),`<tr><th class="name"></th>${LV.map(l=>`<th class="gh" colspan="4">${l[0]}</th>`).join('')}</tr>`)}})},
+months(m){return as(m,()=>{const cs=cl('all').map(c=>[c]);const row=(n,c)=>{const q=sum(D.stores,c)[0];return[n,...MO.flatMap(([_,s,a,b])=>{const w=sumW(c,a,b);return[F(q*s),F(w[0]),F(w[2]),pc(w[2],q*s)]})]};
+ return tbl(['Category',...MO.flatMap(([n,_,a,b])=>[`${n} target`,`W${a+1}–W${b} plan`,'Achieved','Ach %'])],[...cs.map(c=>row(CATS[c[0]],c)),row('Total',cl('all'))])})},
+weeks(){return as('u',()=>tbl(['Category',...el.map((_,w)=>`W${w+1}`),'Quarter'],[...D.cat.map((n,k)=>[n,[k]]),['Total',[0,1,2,3,4]]].map(([n,c])=>{const q=sum(D.stores,c);return[n,...el.map((_,w)=>{const v=sum(D.stores,c,w);return`${el[w]?`<b>${F(v[2])}</b><br>`:''}${F(v[0])}<br><span class="m">${(v[0]/q[0]*100).toFixed(1)}%</span>`}),`<b>${F(q[2])}</b><br>${F(q[0])}`]})))},
+rest(){const u=as('u',()=>D.cat.map((_,k)=>sum(D.stores,[k])[2])),v=as('v',()=>[0,1,2,3,4,5,6,7].map(k=>sum(D.stores,[k])[2])),r=n=>'₹'+Math.round(n).toLocaleString('en-IN'),core=v.slice(0,5).reduce((a,b)=>a+b,0);
+ return`<div class="g2"><section><h2>Average selling price</h2>${tbl(['Category','Planned','Achieved','Ach vs plan'],D.cat.map((n,k)=>[n,r(D.asp[k]),u[k]?r(v[k]/u[k]):'–',u[k]?pc(v[k]/u[k],D.asp[k]):'–']))}</section><section><h2>Accessories and licence, % of core value</h2>${tbl(['Line','Plan','Achieved','Ach vs plan'],[5,6,7].map(k=>[CATS[k],pc(EX[k],1),pc(v[k],core),pc(v[k]/core,EX[k])]).concat([['Total','8.4%',pc(v[5]+v[6]+v[7],core),pc((v[5]+v[6]+v[7])/core,.084)]]))}</section></div>`}};
+const sumD=(xs,cs,i)=>{const w=Math.floor(i/7),r=[sum(xs,cs,w)[0]/7,0];for(const x of xs){const a=DD[x.s]?.[i];if(a)for(const c of cs)r[1]+=st.m=='u'?a.u[c]:a.v[c]}return r};
+const V={
+day(xs){const n=nd,ix=[...Array(n).keys()],ds=i=>new Date((s0+i)*864e5).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}),cs=cl(),r=ix.map(i=>({n:ds(i),v:sumD(xs,cs,i)})),M=Math.max(1e-9,...r.flatMap(x=>x.v)),T=r.reduce((p,x)=>[p[0]+x.v[0],p[1]+x.v[1]],[0,0]);
+ const g=st.a!='all'||xs.length<=8?xs.map(x=>[sh(x.s),[x]]):[...new Set(xs.map(x=>x.a))].map(a=>[a,xs.filter(x=>x.a==a)]),mat=(h,rows)=>`<div class="scroll"><table><thead><tr><th class="name">${h}</th>${ix.map(i=>`<th>${ds(i)}</th>`).join('')}<th>To date</th></tr></thead><tbody>${rows.map(([k,q,c])=>{let a=0,b=0;const z=ix.map(i=>{const v=sumD(q,c,i);a+=v[0];b+=v[1];return`<td>${F(v[1])}<br>${pill(v[1],v[0])}</td>`}).join('');return`<tr class="${k=='Total'?'t':''}"><td class="name">${E(k)}</td>${z}<td><b>${F(b)}</b><br>${pill(b,a)}</td></tr>`}).join('')}</tbody></table></div>`;
+ return`<section><h2>${what()} by day</h2><p class="m">Every day since the quarter began on 27 Dec. Daily target is the week's target ÷ 7.</p><div class="lg"><span><i style="background:var(--tgt)"></i>Day target</span><span><i style="background:var(--ach)"></i>Achieved</span></div>${r.map(x=>`<div class="bar" tabindex="0" data-t="${x.n}\nTarget ${F(x.v[0])}\nAchieved ${F(x.v[1])}"><span>${x.n}</span><span class="trk"><i class="x" style="width:${x.v[0]/M*100}%"></i><i class="y" style="width:${Math.max(0,x.v[1])/M*100}%"></i></span><span>${pill(x.v[1],x.v[0])}</span></div>`).join('')}
+ ${tbl(['Day','Target','Achieved','Ach %','Gap'],[...r.map(x=>[x.n,F(x.v[0]),F(x.v[1]),pill(x.v[1],x.v[0]),F(x.v[1]-x.v[0])]),['Total',F(T[0]),F(T[1]),pill(T[1],T[0]),F(T[1]-T[0])]])}</section>
+<section><h2>Category by day</h2>${mat('Category',[...cs.map(c=>[CATS[c],xs,[c]]),['Total',xs,cs]])}</section><section><h2>${st.a!='all'||xs.length<=8?'Store':'ARM'} by day</h2><p class="m">Choose an ARM above to see its stores.</p>${mat('Name',[...g.map(([k,q])=>[k,q,cs]),['Total',xs,cs]])}</section>`},
+plan(){const a=PLAN.levels('v'),t=a.rs.at(-1);return`<section><h2>Revenue against all three targets</h2><p class="m">Whole network: 70 stores + Ecom. Must Do Actual and Apple targets are not split by store.</p><div class="k" style="margin-top:12px">${LV.map((l,j)=>`<div><span>${l[0]}: ${as('v',()=>F(t.q[j]))}</span><b>${pc(t.a,t.d[j])}</b><span>on pace</span></div>`).join('')}</div>${a.html}</section>
+<section><h2>Units against all three targets</h2>${PLAN.levels('u').html}</section>
+<section><h2>Month wise, units</h2><p class="m">Months are whole weeks: Jan is W1–W5 (27 Dec – 30 Jan), Feb is W6–W9, Mar is W10–W13. The month targets and the weekly plan differ slightly in the source file, so both are shown.</p>${PLAN.months('u')}</section><section><h2>Month wise, value</h2>${PLAN.months('v')}</section>
+<section><h2>Weekly plan, units</h2><p class="m">Bold is achieved, then the week's target and its share of the quarter.</p>${PLAN.weeks()}</section>${PLAN.rest()}`},
+dashboard(xs){const t=sum(xs),by=(k)=>grp(xs,k).sort((a,b)=>val.pp(b)-val.pp(a)),sx=xs.map(x=>({n:sh(x.s),sub:x.a,v:sum([x])})).filter(r=>r.v[1]>0).sort((a,b)=>val.gap(b)-val.gap(a));
+ return`<section><div class="k"><div><span>${what()} achieved</span><b>${F(t[2])}</b></div><div><span>Target to date</span><b>${F(t[1])}</b></div><div><span>On pace</span><b>${pc(t[2],t[1])}</b></div><div><span>${st.p=='q'?'Quarter':'Week'} target</span><b>${F(t[0])}</b></div><div><span>Still to sell</span><b>${F(Math.max(0,t[0]-t[2]))}</b></div></div></section>
+<div class="g2"><section><h2>Category</h2>${bars(crow(xs))}</section><section><h2>Week by week</h2>${columns(xs)}</section></div>
+<section><h2>Category detail</h2>${table(crow(xs),'Category',t)}</section>
+${xs.length<2?'':`<section><h2>ARMs, best pace first</h2>${table(by('a'),'ARM',t)}</section>
+<section><h2>Regions, best pace first</h2>${table(by('r'),'Region',t)}</section>`}
+${sx.length>10?`<div class="g2"><section><h2>5 stores furthest ahead</h2>${bars(sx.slice(0,5))}</section><section><h2>5 stores furthest behind</h2>${bars(sx.slice(-5).reverse())}</section></div>`:''}`},
+category(xs){const m=st.m,o=(k,h)=>{st.m=k;const c=st.c;if(k=='u'&&+c>=5){st.m=m;return''}const r=`<section><h2>${h}</h2>${table(crow(xs),'Category',sum(xs))}</section>`;st.m=m;return r};
+ return`<section><h2>Pace by category</h2>${bars(crow(xs))}</section>${o('u','Units')}${o('v','Value')}`},
+store(xs){const r=xs.filter(x=>x.s.toLowerCase().includes(st.q.toLowerCase())).map(x=>({n:sh(x.s),sub:x.a,v:sum([x])}));return`<section><h2>${what()} by store</h2><p class="m">Tap a heading to sort.</p><label class="m srch" style="display:block">Find a store<input id="q" type="search" value="${E(st.q)}"></label>${table(r,'Store',r.reduce((p,x)=>p.map((n,i)=>n+x.v[i]),[0,0,0]),1)}</section>`},
+week(xs){const r=weeks(xs),p=st.p;st.p='w';const T=table(r,'Week').replace('Ach % of qtr','Ach % of week');st.p=p;
+ const g=st.a!='all'||xs.length<=8?xs.map(x=>[sh(x.s),[x]]):[...new Set(xs.map(x=>x.a))].map(a=>[a,xs.filter(x=>x.a==a)]);
+ const cell=(q,w)=>{const v=sum(q,cl(),w);return`<td>${el[w]?`<b>${F(v[2])}</b><br>`:''}<span class="m">${F(v[0])}</span></td>`};
+ return`<section><h2>${what()} by week</h2>${columns(xs)}${T}</section><section><h2>${st.a!='all'||xs.length<=8?'Store':'ARM'} by week</h2><p class="m">Bold is achieved, grey is the week's target. Choose an ARM above to see its stores.</p><div class="scroll"><table><thead><tr><th class="name">Name</th>${el.map((_,w)=>`<th>W${w+1}</th>`).join('')}</tr></thead><tbody>${g.map(([n,q])=>`<tr><td class="name">${E(n)}</td>${el.map((_,w)=>cell(q,w)).join('')}</tr>`).join('')}<tr class="t"><td class="name">Total</td>${el.map((_,w)=>cell(xs,w)).join('')}</tr></tbody></table></div></section>`},
+arm(xs){const r=grp(xs,'a').map(x=>({...x,sub:(n=>x.n=='Ecom'?'Online':n+(n>1?' stores':' store'))(xs.filter(y=>y.a==x.n).length)}));const cs=cl();
+ return`<section><h2>${what()} by ARM</h2>${bars([...r].sort((a,b)=>b.v[1]-a.v[1]))}</section><section><h2>ARM detail</h2><p class="m">Tap a heading to sort.</p>${table(r,'ARM',sum(xs),1)}</section>
+<section><h2>On pace % by ARM and category</h2><div class="scroll"><table><thead><tr><th class="name">ARM</th>${cs.map(c=>`<th>${CATS[c]}</th>`).join('')}</tr></thead><tbody>${r.map(x=>`<tr><td class="name">${E(x.n)}</td>${cs.map(c=>{const v=sum(xs.filter(y=>y.a==x.n),[c]);return`<td>${pill(v[2],v[1])}</td>`}).join('')}</tr>`).join('')}</tbody></table></div></section>`},
+contribution(xs){if(xs.length==1&&st.by!='cat')st.by='cat';const by=st.by,t=sum(xs),r=(by=='cat'?crow(xs):by=='store'?xs.map(x=>({n:sh(x.s),v:sum([x])})):grp(xs,by=='arm'?'a':'r')).map(x=>({...x,a:t[1]?x.v[1]/t[1]:x.v[0]/t[0],b:t[2]?x.v[2]/t[2]:0})).sort((a,b)=>b.a-a.a),M=Math.max(...r.flatMap(x=>[x.a,x.b])),f=n=>(n*100).toFixed(1)+'%',live=t[2]!=0;
+ return`<section><h2>Share of ${what().toLowerCase().replace('iphone','iPhone').replace('ipad','iPad').replace('mac ','Mac ').replace('airpods','AirPods').replace('watch','Watch')}</h2><label class="m srch" style="display:block">Compare by<select id="by">${opt([['cat','Category'],['region','Region'],['arm','ARM'],['store','Store']])}</select></label><div class="lg"><span><i style="background:var(--tgt)"></i>Target share</span><span><i style="background:var(--ach)"></i>Achieved share</span></div>
+${r.slice(0,20).map(x=>`<div class="bar" tabindex="0" data-t="${E(x.n)}\nTarget share ${f(x.a)}\nAchieved share ${live?f(x.b):'–'}"><span>${E(x.n)}</span><span class="trk"><i class="x" style="width:${x.a/M*100}%"></i><i class="y" style="width:${Math.max(0,x.b)/M*100}%"></i></span><span>${live?f(x.b):'–'}</span></div>`).join('')}${r.length>20?'<p class="m">Bars show the 20 largest by target. The table has all.</p>':''}</section>
+<section><h2>Contribution detail</h2><div class="scroll"><table><thead><tr><th class="name">Name</th><th>Target to date</th><th>Achieved</th><th>Target share</th><th>Achieved share</th><th>Difference</th></tr></thead><tbody>${r.map(x=>{const d=(x.b-x.a)*100;return`<tr><td class="name">${E(x.n)}</td><td>${F(x.v[1])}</td><td>${F(x.v[2])}</td><td>${f(x.a)}</td><td>${live?f(x.b):'–'}</td><td>${live?`<span class="p ${d>=.05?'g':d<=-.05?'r':'n'}">${d>=0?'+':'−'}${Math.abs(d).toFixed(1)} pts</span>`:'–'}</td></tr>`}).join('')}<tr class="t"><td class="name">Total</td><td>${F(t[1])}</td><td>${F(t[2])}</td><td>100%</td><td>${live?'100%':'–'}</td><td></td></tr></tbody></table></div></section>`}};
+function draw(){document.querySelector('.f').hidden=st.tab=='plan';$('fp').disabled=st.tab=='day'||st.tab=='week';const xs=D.stores.filter(inS);$('nav').innerHTML=TABS.map(([k,t])=>`<button role="tab" id="t-${k}" data-k="${k}" aria-selected="${st.tab==k}">${t}</button>`).join('');
+ $('v').innerHTML=xs.length?(xs.length==1&&st.tab!='plan'?`<h2 style="margin:16px 0 0">${E(xs[0].s)}</h2><p class="m">ARM ${E(xs[0].a)} · ${E(xs[0].r)}</p>`:'')+V[st.tab](xs):'<section><p>No stores match this ARM and region together. Set one of them back to All.</p></section>';if($('by'))$('by').value=st.by}
+$('sub').textContent=`Aptronix · achievement to ${df(day(D.asOf))} ${D.asOf.slice(0,4)} · day ${day(D.asOf)-s0-7*cur+1} of 7 in W${cur+1} · quarter runs 27 Dec to 27 Mar`;
+const go=k=>{st.tab=k;draw()};
+$('nav').onclick=e=>{const k=e.target.dataset.k;if(k){go(k);$('t-'+k).focus()}};
+$('fp').onchange=e=>{st.p=e.target.value=='q'?'q':+e.target.value;draw()};$('fc').onchange=e=>{st.c=e.target.value;draw()};
+$('fm').onchange=e=>{st.m=e.target.value;if(st.m=='u'&&+st.c>=5)st.c='all';cats();draw()};$('fs').onchange=e=>{st.s=e.target.value;draw()};$('fa').onchange=e=>{st.a=e.target.value;stores();draw()};
+$('v').addEventListener('change',e=>{if(e.target.id=='by'){st.by=e.target.value;draw()}});
+$('v').addEventListener('input',e=>{if(e.target.id=='q'){st.q=e.target.value;draw();const q=$('q');q.focus();q.setSelectionRange(st.q.length,st.q.length)}});
+$('v').addEventListener('click',e=>{const s=e.target.closest('[data-s]')?.dataset.s;if(s){st.dir=st.sort==s?-st.dir:s=='name'?1:-1;st.sort=s;draw()}});
+const show=(e,x,y)=>{const t=e.target.closest?.('[data-t]'),b=$('tip');if(!t){b.style.display='none';return}b.textContent=t.dataset.t;b.style.display='block';b.style.left=Math.max(6,Math.min(innerWidth-b.offsetWidth-8,x+14))+'px';b.style.top=Math.max(6,Math.min(innerHeight-b.offsetHeight-8,y+14))+'px'};
+document.addEventListener('pointermove',e=>show(e,e.clientX,e.clientY));document.addEventListener('focusin',e=>{const r=e.target.getBoundingClientRect();show(e,r.left+80,r.bottom-10)});
+cats();stores();draw();window.__t=()=>sum(D.stores,cl(),st.p);
+const H_=()=>parent.postMessage({salesPlan:'height',height:document.body.scrollHeight},'*'),ro=new ResizeObserver(H_);ro.observe(document.body);H_();
+}</script></body></html>

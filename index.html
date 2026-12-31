@@ -790,7 +790,7 @@ function navigateToPage(page){
 function initialisePageNavigation(){
  document.querySelectorAll('.navitem[data-page]').forEach(n=>n.addEventListener('click',e=>{e.preventDefault();navigateToPage(n.dataset.page);}));
  let p=(location.hash||'#dashboard').slice(1);
- if(!['dashboard','commercial','product','traffic','input','mission','trajectory','gpt','rhythm','admin'].includes(p))p='dashboard';
+ if(!['dashboard','salesplan','commercial','product','traffic','input','mission','trajectory','gpt','rhythm','admin'].includes(p))p='dashboard';
  navigateToPage(p);
 }
 const oldLoginApp=loginApp;
@@ -1212,7 +1212,7 @@ document.addEventListener('DOMContentLoaded',()=>setTimeout(()=>{loadAchievement
     </div>
 </div>
 </div>
-<div class="app"><aside class="sidebar"><div class="logo">Aptronix <span>IQ</span></div><div class="sublogo">Daily MTD Intelligence<br/>Executive Operating View</div><a class="navitem active" data-page="dashboard" href="#dashboard">🏠 Dashboard</a><a class="navitem" data-page="commercial" href="#commercial">💳 Commercial Levers</a><a class="navitem" data-page="product" href="#product">🔎 Product Intelligence</a><a class="navitem" data-page="traffic" href="#traffic">🚶 Traffic Intelligence</a><a class="navitem" data-page="input" href="#input">✍️ Target &amp; Achievement</a><a class="navitem" data-page="mission" href="#mission">🎯 Today's Mission</a><a class="navitem" data-page="trajectory" href="#trajectory">📈 Weekly Trajectory</a><a class="navitem" data-page="gpt" href="#gpt">💬 Retail GPT</a><a class="navitem adminNav" data-page="admin" href="#admin">⚙ Admin Console</a><a class="navitem" data-page="rhythm" href="#rhythm">🗓 Operating Rhythm</a><div class="sidebox"><b id="missionStatus">Mission Ready</b><br/><span id="sideScope">RM → ARM → City → Store</span><br/><br/><span>Last updated: <b id="lastUpdated" style="color:#fff;display:inline">--</b></span></div></aside>
+<div class="app"><aside class="sidebar"><div class="logo">Aptronix <span>IQ</span></div><div class="sublogo">Daily MTD Intelligence<br/>Executive Operating View</div><a class="navitem active" data-page="dashboard" href="#dashboard">🏠 Dashboard</a><a class="navitem" data-page="salesplan" href="#salesplan">📋 Sales Plan</a><a class="navitem" data-page="commercial" href="#commercial">💳 Commercial Levers</a><a class="navitem" data-page="product" href="#product">🔎 Product Intelligence</a><a class="navitem" data-page="traffic" href="#traffic">🚶 Traffic Intelligence</a><a class="navitem" data-page="input" href="#input">✍️ Target &amp; Achievement</a><a class="navitem" data-page="mission" href="#mission">🎯 Today's Mission</a><a class="navitem" data-page="trajectory" href="#trajectory">📈 Weekly Trajectory</a><a class="navitem" data-page="gpt" href="#gpt">💬 Retail GPT</a><a class="navitem adminNav" data-page="admin" href="#admin">⚙ Admin Console</a><a class="navitem" data-page="rhythm" href="#rhythm">🗓 Operating Rhythm</a><div class="sidebox"><b id="missionStatus">Mission Ready</b><br/><span id="sideScope">RM → ARM → City → Store</span><br/><br/><span>Last updated: <b id="lastUpdated" style="color:#fff;display:inline">--</b></span></div></aside>
 <main class="main"><div class="topbar"><div class="title"><h1>Daily MTD Intelligence</h1><p>Revenue, run-rate and commercial performance across the selected operating scope.</p></div><div><div class="controls"><div class="field"><label>RM</label><select id="rm" onchange="onRMChange()"></select></div><div class="field"><label>ARM</label><select id="arm" onchange="onARMChange()"></select></div><div class="field"><label>Location / City</label><select id="city" onchange="onCityChange()"></select></div><div class="field"><label>Store</label><select id="store" onchange="if(typeof refreshV23==='function')refreshV23();else calculateOS()"></select></div></div><div style="text-align:right;margin-top:10px"><button onclick="calculateOS()">Refresh Dashboard</button><button class="light" onclick="loadSample()">Reset View</button></div></div></div>
 <div class="roleStrip">
 <div>
@@ -1310,6 +1310,7 @@ document.addEventListener('DOMContentLoaded',()=>setTimeout(()=>{loadAchievement
 </div>
 </section>
 </div>
+<section class="appPage section" id="salesplan"><div id="salesPlanFrame"></div></section>
 <section class="appPage section" id="commercial">
 <div class="card">
 <div class="commercialHeader">
@@ -2522,7 +2523,7 @@ const EMBEDDED_W2_ACHIEVEMENT={};
 const EMBEDDED_W1_ACHIEVEMENT={};
 /* v2.4.3.10 — clean executive + scope + trajectory controller */
 (function(){
-  const BUSINESS_PAGES=['dashboard','commercial','product','traffic','input','mission','trajectory','gpt','rhythm'];
+  const BUSINESS_PAGES=['dashboard','salesplan','commercial','product','traffic','input','mission','trajectory','gpt','rhythm'];
 
   const isAll=x=>!x||String(x).startsWith('All ');
 
@@ -3136,7 +3137,7 @@ window.PROD_DATASET_VERSION_2454="oct2026-2026-10-04-v1";
     try{if(typeof window.applyRolePermissions==='function')window.applyRolePermissions();}catch(e){}
     try{if(typeof window.applyCleanExecutiveModeV24310==='function')window.applyCleanExecutiveModeV24310();}catch(e){}
     document.querySelectorAll('.navitem[data-page]').forEach(item=>{
-      if(['dashboard','commercial','product','traffic','input','mission','trajectory','gpt','rhythm'].includes(item.dataset.page))item.style.display='flex';
+      if(['dashboard','salesplan','commercial','product','traffic','input','mission','trajectory','gpt','rhythm'].includes(item.dataset.page))item.style.display='flex';
     });
     try{if(typeof window.navigateToPage==='function')window.navigateToPage('dashboard');}catch(e){}
     identity();
@@ -3217,4 +3218,5 @@ window.PROD_DATASET_VERSION_2454="oct2026-2026-10-04-v1";
 <script>window.QUARTER_NAV={active:'Q2',items:[{id:'Q2',label:"Q2'27",href:'./',note:'27 Dec 2026 – 27 Mar 2027'},{id:'Q1',label:"Q1'27",href:'./q1/',final:true}]};</script>
 <script src="./quarter-switch.js?v=20261229-login"></script>
 <script src="./channel-view.js?v=20261222-1"></script>
+<script src="./sales-plan-tab.js?v=20261231-1"></script>
 </body></html>

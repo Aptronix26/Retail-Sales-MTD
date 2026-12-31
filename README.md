@@ -44,3 +44,13 @@ Rules: retail stores only (Ecom-TL and PLFIPL Warehouse excluded); bill line Tot
 returns on the bill date; Cancelled and Hold lines and stock Dispatch excluded; "Tax Invoice - Online" bills
 kept out of store revenue and reported as `onlineRevenue`; every invoice line kept (identical lines on one
 bill are separate units). Re-run with each day's statement.
+
+## Sales Plan tab
+
+`sales-plan/` is the Q2'27 target vs achievement view (category, store, week, day, ARM, contribution %), shown by
+`sales-plan-tab.js` with the logged-in person's stores. Refresh it with every daily sales update:
+
+    python3 tools/build_sales_plan.py Sales_Invoice_Statement.xlsx
+
+Use the full-quarter statement (from 27 Dec), then raise the `?v=` on `data.js` in `sales-plan/index.html` and
+`VERSION` in `sales-plan-tab.js`. Targets are in `sales-plan/targets.json`.
